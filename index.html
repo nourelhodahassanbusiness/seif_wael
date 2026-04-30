@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>inbody</title>
+    <meta name="google-site-verification" content="Ebfk4Fh4JAYdECPtSRWG_V9fioch1Jvhh21Bii015nc" />
+ 
+</head>
+<style>
+    body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+.container{
+    background:#fff;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    width:320px;
+    text-align:center;
+}
+h2{
+    margin-bottom:20px;
+    color:#333;
+}
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border:2px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+}
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;   /* العناصر تحت بعض */
+    justify-content:center; /* في نص الصفحة رأسي */
+    align-items:center;     /* في نص الصفحة أفقي */
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+input{
+    width:250px;
+    padding:10px;
+    margin:5px 0;
+    text-align:center;
+}
+
+button{
+    width:150px;
+    padding:10px;
+    cursor:pointer;
+    background:blue;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+
+h1,label{
+    margin:8px 0;
+}
+</style>
+<body>
+    <h1>body mass index</h1>
+    <label>wight (kg)</label>
+    <input type="text" placeholder="inter your wight" id="wight">
+    
+    <br>
+    <br>
+    <label>hight (m)</label>
+    <input type="text" placeholder="inter your hight" id="hight"> 
+    <br>
+    <br>  
+    <button id="button">OK</button>
+    <br>
+    <h1 id="res"></h1>
+</body>
+<script>
+document.getElementById('button').addEventListener('click',function(){
+    var wight=document.getElementById('wight').value
+    var hight=document.getElementById('hight').value
+    var bmi=wight/(hight*hight)
+    var res=document.getElementById('res')
+
+    if(wight<=0 || hight<=0 || isNaN(wight) || isNaN(hight) || wight>300 || hight>2.0){
+        alert('pleas input valid weight (kg) and hight (m)')
+    }else if(bmi<18.5){
+        res.innerHTML='نحيف'
+    }else if(bmi<24.8){
+        res.innerHTML='وزن طبيعي'
+    }else if(bmi<29.9){
+        res.innerHTML='وزن زائد'
+    }else if(bmi<34.9){
+        res.innerHTML='سمنه درجه اولي'
+    }else if(bmi<39.9){
+        res.innerHTML='سمنه درجه ثانيه'
+    }else if(bmi>=40){
+        ras.innerHTML='سمنه خطيره'
+    }else{
+        res.innerHTML='pleas input valid weight (kg) and hight (m)'
+    }
+
+
+
+  
+})
+</script>
+</html>
